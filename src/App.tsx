@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { projects } from './data/projects'
 import './App.css'
 
@@ -62,6 +62,7 @@ function Nav({ activeSection }: { activeSection: string }) {
       </a>
       <div className="nav-links">
         <a href="#projects" className={activeSection === 'projects' ? 'active' : ''}>Work</a>
+        <Link to="/uses">Uses</Link>
         <a href="#about" className={activeSection === 'about' ? 'active' : ''}>About</a>
         <a href="#contact" className={activeSection === 'contact' ? 'active' : ''}>Contact</a>
       </div>

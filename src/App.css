@@ -1171,3 +1171,122 @@
     gap: 0.5rem;
   }
 }
+
+/* ============================
+   Uses Page
+   ============================ */
+.uses-header {
+  margin-bottom: 2rem;
+}
+
+.uses-terminal-intro {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--elevated);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  max-width: 480px;
+}
+
+.uses-terminal-intro .prompt {
+  color: var(--text-secondary);
+}
+
+.uses-terminal-intro .prompt .cmd {
+  color: var(--accent);
+}
+
+.uses-terminal-intro .output {
+  color: var(--text-muted);
+  padding-left: 1rem;
+}
+
+.uses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.uses-category {
+  background: var(--elevated);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  transition: border-color var(--transition-base);
+}
+
+.uses-category:hover {
+  border-color: rgba(99, 102, 241, 0.15);
+}
+
+.uses-category-command {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  opacity: 0.6;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uses-category-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.uses-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.uses-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.uses-item-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+}
+
+.uses-item-name {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.uses-item-detail {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ============================
+   Uses Responsive
+   ============================ */
+@media (max-width: 768px) {
+  .uses-grid {
+    grid-template-columns: 1fr;
+  }
+}

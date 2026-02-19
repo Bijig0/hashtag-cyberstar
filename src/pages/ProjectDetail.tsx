@@ -32,6 +32,7 @@ export default function ProjectDetail() {
         </Link>
         <div className="nav-links">
           <Link to="/#projects">Work</Link>
+          <Link to="/uses">Uses</Link>
           <Link to="/#about">About</Link>
           <Link to="/#contact">Contact</Link>
         </div>
