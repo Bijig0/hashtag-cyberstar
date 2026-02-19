@@ -1,44 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { projects } from './data/projects'
 import './App.css'
-
-const projects = [
-  {
-    id: 1,
-    title: 'ShortStayInvestor',
-    desc: 'Property investment analysis platform',
-    tags: ['TypeScript', 'Next.js', 'Prisma'],
-    status: 'active' as const,
-    category: 'Web Apps',
-    icon: '📊',
-  },
-  {
-    id: 2,
-    title: 'Performance Reports',
-    desc: 'Automated report generation & PDF generation',
-    tags: ['React', 'Node.js', 'PDF'],
-    status: 'shipped' as const,
-    category: 'Tools',
-    icon: '📄',
-  },
-  {
-    id: 3,
-    title: 'Taper',
-    desc: 'Find your perfect taper fade haircut',
-    tags: ['React Native', 'Expo', 'ML'],
-    status: 'building' as const,
-    category: 'Web Apps',
-    icon: '✂️',
-  },
-  {
-    id: 4,
-    title: 'PolyBot',
-    desc: 'Prediction market analysis & analytics tools',
-    tags: ['Python', 'FastAPI', 'ML'],
-    status: 'shipped' as const,
-    category: 'Tools',
-    icon: '🤖',
-  },
-]
 
 const sidebarItems = [
   { label: 'All Projects', count: projects.length },
@@ -135,29 +98,23 @@ function Hero() {
       <div className="featured-label">Featured Projects</div>
       <div className="featured-grid">
         {projects.slice(0, 3).map(project => (
-          <ProjectCard key={project.id} project={project} />
+          <Link key={project.id} to={`/project/${project.slug}`} className="project-card">
+            <div className="project-card-header">
+              <span className="project-card-title">{project.title}</span>
+              <span className={`project-card-status status-${project.status}`}>
+                {project.status}
+              </span>
+            </div>
+            <p className="project-card-desc">{project.desc}</p>
+            <div className="project-card-tags">
+              {project.tags.map(tag => (
+                <span key={tag} className="tag">{tag}</span>
+              ))}
+            </div>
+          </Link>
         ))}
       </div>
     </section>
-  )
-}
-
-function ProjectCard({ project }: { project: typeof projects[0] }) {
-  return (
-    <div className="project-card">
-      <div className="project-card-header">
-        <span className="project-card-title">{project.title}</span>
-        <span className={`project-card-status status-${project.status}`}>
-          {project.status}
-        </span>
-      </div>
-      <p className="project-card-desc">{project.desc}</p>
-      <div className="project-card-tags">
-        {project.tags.map(tag => (
-          <span key={tag} className="tag">{tag}</span>
-        ))}
-      </div>
-    </div>
   )
 }
 
@@ -212,7 +169,7 @@ function ProjectsSection() {
 
             <div className="projects-grid">
               {filteredProjects.map(project => (
-                <div key={project.id} className="project-card-full">
+                <Link key={project.id} to={`/project/${project.slug}`} className="project-card-full">
                   <div className="project-card-thumb">
                     <span className="project-card-thumb-icon">{project.icon}</span>
                   </div>
@@ -230,7 +187,7 @@ function ProjectsSection() {
                       ))}
                     </div>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
 
