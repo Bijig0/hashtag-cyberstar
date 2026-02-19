@@ -56,7 +56,7 @@ export const projects: Project[] = [
       { name: 'Vercel', role: 'Deployment' },
     ],
     links: [
-      { label: 'Live Site', url: '#' },
+      { label: 'Live Site', url: 'https://shortstayinvestor.com' },
       { label: 'GitHub', url: '#' },
     ],
     year: '2025',
@@ -101,6 +101,7 @@ export const projects: Project[] = [
       { name: 'AWS S3', role: 'Storage' },
     ],
     links: [
+      { label: 'KwikCompanies', url: 'https://kwikcompanies.com' },
       { label: 'GitHub', url: '#' },
     ],
     year: '2024',
@@ -145,6 +146,7 @@ export const projects: Project[] = [
       { name: 'Supabase', role: 'Database & Auth' },
     ],
     links: [
+      { label: 'Live Site', url: 'https://taperau.com' },
       { label: 'GitHub', url: '#' },
     ],
     year: '2025',
